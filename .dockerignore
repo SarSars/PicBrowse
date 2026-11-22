@@ -1,0 +1,7 @@
+# Keep the build small and avoid copying Windows-only files into the image.
+node_modules
+config.json
+.env
+.git
+test
+*.log

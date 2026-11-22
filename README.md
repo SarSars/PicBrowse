@@ -6,6 +6,9 @@ the browser (or open in your video player if the browser can't play them).
 
 See [DESIGN.md](DESIGN.md) for how it works.
 
+To run it in a Docker container instead of installing Node.js, see
+[DOCKER.md](DOCKER.md).
+
 ## Setup (Windows)
 
 1. **Install Node.js LTS** from <https://nodejs.org> or in PowerShell:

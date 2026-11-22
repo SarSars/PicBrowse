@@ -1,0 +1,20 @@
+# Runs PicBrowse in Docker. Settings come from the .env file next to this one
+# (copy .env.example to .env). See DOCKER.md for the full guide.
+
+services:
+  picbrowse:
+    build: .
+    image: picbrowse:latest
+    container_name: picbrowse
+    init: true                  # lets "docker compose stop" shut down promptly
+    restart: unless-stopped     # start again after a reboot or a crash
+    ports:
+      - "${PICBROWSE_PORT:-8080}:8080"
+    volumes:
+      # Your photo folder, mounted read-only: the container can't change it.
+      - "${PHOTOS_DIR:?Set PHOTOS_DIR in the .env file}:/media:ro"
+      # Thumbnail cache, kept between restarts and rebuilds.
+      - picbrowse-cache:/cache
+
+volumes:
+  picbrowse-cache:
