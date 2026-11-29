@@ -73,7 +73,6 @@ PicBrowse has no login and is meant for your home network only.
 | View a photo | Click it. ← / → or swipe for previous/next, Esc or Back to close, F for fullscreen |
 | Play a video | Click it. If the browser can't play it, click **Open in video player** |
 | Download the original | ⬇ button in the viewer |
-| Sort | Name / Newest / Oldest menu, top right (remembered per browser) |
 
 ## Notes
 
