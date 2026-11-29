@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { parseFolderDate } from './folderdate.js';
 import { isHidden, mediaInfo } from './media.js';
 import { HttpError, isInside } from './paths.js';
 import { recentFolders } from './recent.js';
@@ -119,6 +120,8 @@ export async function browse(cfg, safe) {
   return {
     path: safe.rel,
     name: breadcrumbs[breadcrumbs.length - 1].name,
+    // Date taken, from this folder's name ({ year, month?, day? }), or null. Shown under each photo.
+    folderDate: parseFolderDate(breadcrumbs[breadcrumbs.length - 1].name),
     breadcrumbs,
     recent,
     folders: folderItems,

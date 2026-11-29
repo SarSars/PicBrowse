@@ -53,6 +53,15 @@ function el(tag, attrs = {}, html = '') {
 }
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+
+/** "15 Feb 2026", "February 2026" or "2026", from the date in the folder's name; "" if it has none. */
+function formatFolderDate(d) {
+  if (!d) return '';
+  const opts = { timeZone: 'UTC', year: 'numeric' };
+  if (d.month) opts.month = d.day ? 'short' : 'long';
+  if (d.day) opts.day = 'numeric';
+  return new Intl.DateTimeFormat(undefined, opts).format(Date.UTC(d.year, (d.month || 1) - 1, d.day || 1));
+}
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 // ---------- state ----------
@@ -160,12 +169,13 @@ function render() {
   for (const f of folders) frag.append(folderTile(f, 'tile folder', f.name));
 
   if (labels && items.length) frag.append(el('h2', { class: 'section-label', text: 'Photos & videos' }));
+  const photoDate = formatFolderDate(data.folderDate); // same for every file in the folder
   items.forEach((f, i) => {
     const a = el('a', { class: `tile ${f.type}`, href: mediaUrl(f), 'data-index': i, title: f.name });
     const thumb = el('div', { class: 'thumb' }, `<span class="ph">${ICONS[f.type]}</span>`);
     thumb.append(thumbImg(thumbUrl(f), thumb));
     if (f.type === 'video') thumb.append(el('span', { class: 'play' }, ICONS.play));
-    a.append(thumb, el('div', { class: 'name', text: f.name }), el('div', { class: 'meta', text: dateFmt.format(f.mtime) }));
+    a.append(thumb, el('div', { class: 'name', text: f.name }), el('div', { class: 'meta', text: photoDate }));
     frag.append(a);
   });
 

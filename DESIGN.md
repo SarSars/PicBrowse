@@ -52,7 +52,7 @@ from its `.env` file.
 
 | Route | Purpose |
 |---|---|
-| `GET /api/browse?path=<rel>` | JSON: breadcrumbs, subfolders (with a cover item), media files (type, size, mtime). For the root, also `recent`: recently added folders from any depth |
+| `GET /api/browse?path=<rel>` | JSON: breadcrumbs, subfolders (with a cover item), media files (type, size, mtime), and `folderDate` parsed from the folder's name. For the root, also `recent`: recently added folders from any depth |
 | `GET /thumb/<rel>` | WebP thumbnail, generated on first request, then served from cache |
 | `GET /preview/<rel>` | Full-size JPEG for image formats browsers can't show (HEIC, TIFF) |
 | `GET /media/<rel>` | Original file, with HTTP Range support for video seeking. `?download=1` forces a download |
@@ -107,6 +107,11 @@ seconds and warmed at startup.
   showing where it lives and when it was added. They open like any folder.
 - Grid: folders first (with a cover thumbnail), then media, both in natural
   name order ("IMG_2" before "IMG_10").
+- The line under each photo is the date parsed from the name of the folder
+  it's in (`src/folderdate.js`): "2026-02-15 Party" → 15 Feb 2026,
+  "February 2026", "Kerry 2024" → 2024. If the folder name has no date the
+  line is blank. File dates from the operating system aren't shown, because
+  copying files to another drive changes them.
 - Thumbnails use native lazy loading, so only visible tiles are fetched.
 - Viewer: full-window overlay that also requests real fullscreen. Arrow keys
   / swipe for previous and next, Esc or Back to close. Neighbouring images are
