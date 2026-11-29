@@ -45,7 +45,7 @@ export function makeCfg(mediaRoot, overrides = {}) {
     thumbCacheDir: path.join(mediaRoot, '.cache'), // hidden name, so never listed or served
     thumbSize: 64,
     previewSize: 256,
-    recentDays: 60,
+    recentDays: 7,
     ffmpegPath: null,
     ffprobePath: null,
     configPath: null,

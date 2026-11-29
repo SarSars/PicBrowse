@@ -27,7 +27,7 @@ To run it in a Docker container instead of installing Node.js, see
 3. **Configure:** copy `config.example.json` to `config.json` and set `mediaRoot`:
 
    ```json
-   { "mediaRoot": "D:/Photos", "port": 8080 }
+   { "mediaRoot": "D:/Photos", "port": 5000 }
    ```
 
    Use forward slashes (`D:/Photos`) or doubled backslashes (`D:\\Photos`).
@@ -57,7 +57,7 @@ firewall. Allow it on **Private networks only**. Or add the rule yourself in
 an **administrator** PowerShell:
 
 ```powershell
-New-NetFirewallRule -DisplayName "PicBrowse" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private
+New-NetFirewallRule -DisplayName "PicBrowse" -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow -Profile Private
 ```
 
 Your home Wi-Fi/Ethernet connection must be set to **Private** in Windows
@@ -69,7 +69,7 @@ PicBrowse has no login and is meant for your home network only.
 | Action | How |
 |---|---|
 | Open a folder | Click it. Use the path at the top to go back up |
-| See what's new | Folders added in the last 60 days are pinned under **Recently added** on the home page (change `recentDays` in `config.json`; `0` turns it off) |
+| See what's new | Folders added in the last 7 days are pinned under **Recently added** on the home page (change `recentDays` in `config.json`, or `PICBROWSE_RECENT_DAYS` in Docker's `.env`; `0` turns it off) |
 | View a photo | Click it. ← / → or swipe for previous/next, Esc or Back to close, F for fullscreen |
 | Play a video | Click it. If the browser can't play it, click **Open in video player** |
 | Download the original | ⬇ button in the viewer |
@@ -91,7 +91,7 @@ PicBrowse has no login and is meant for your home network only.
 | Problem | Fix |
 |---|---|
 | `No mediaRoot configured` | Create `config.json` (step 3) |
-| `Port 8080 is already in use` | Change `port` in `config.json` |
+| `Port 5000 is already in use` | Change `port` in `config.json` |
 | Video thumbnails missing, startup says `ffmpeg NOT FOUND` | Run `npm install` again, or set `ffmpegPath` in `config.json` to an installed `ffmpeg.exe` |
 | Phone can't connect | Check the firewall rule and that the network is Private; use the "Other devices" address |
 

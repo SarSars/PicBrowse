@@ -101,13 +101,17 @@ Docker Desktop is free for personal use.
 
    ```
    PHOTOS_DIR=D:/Photography/Personal/Output
-   PICBROWSE_PORT=8080
+   PICBROWSE_PORT=5000
+   PICBROWSE_RECENT_DAYS=7
    ```
+
+   `PICBROWSE_RECENT_DAYS` is how many days a newly added folder stays under
+   **Recently added** on the home page. `0` turns that section off.
 
 ## 5. Build and start the container
 
 Stop any copy started with `npm start` first (Ctrl+C in its window), because
-both use port 8080. Then:
+both use port 5000. Then:
 
 ```powershell
 docker compose up -d --build
@@ -120,7 +124,7 @@ docker compose up -d --build
 The first time a container uses your D: drive, Windows or Docker Desktop may
 ask to allow file sharing. Allow it.
 
-Open <http://localhost:8080/> in a browser. You should see your folders.
+Open <http://localhost:5000/> in a browser. You should see your folders.
 
 ## 6. Let other devices connect
 
@@ -137,15 +141,16 @@ Open <http://localhost:8080/> in a browser. You should see your folders.
    In **PowerShell as administrator**:
 
    ```powershell
-   New-NetFirewallRule -DisplayName "PicBrowse" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private
+   New-NetFirewallRule -DisplayName "PicBrowse" -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow -Profile Private
    ```
 
-   Skip this if you already added it for the `npm start` version.
+   Skip this if you already added it for the `npm start` version on port 5000.
+   A rule for an older port (such as 8080) doesn't cover 5000.
 
 3. Make sure your home network is set to **Private**: Settings → Network &
    internet → your connection → Network profile type → **Private network**.
 
-4. On a phone or other PC, open `http://192.168.1.20:8080/` (your address).
+4. On a phone or other PC, open `http://192.168.1.20:5000/` (your address).
 
 Ignore the "Other devices" address printed in the container log. It is the
 container's internal address and won't work from other devices.
@@ -192,8 +197,9 @@ You can also start, stop and view logs in the Docker Desktop window under
 
 ## Changing settings
 
-- **Photo folder or port:** edit `.env`, then `docker compose up -d`.
-- **Other settings** (thumbnail size, `recentDays`): the container uses the
+- **Photo folder, port or "Recently added" days:** edit `.env`, then
+  `docker compose up -d`.
+- **Other settings** (thumbnail size, preview size): the container uses the
   defaults, because your `config.json` is deliberately not copied into the
   image.
 
@@ -216,7 +222,7 @@ You can also start, stop and view logs in the Docker Desktop window under
 | `docker` is not recognized | Docker Desktop isn't installed or the window needs reopening. Close and reopen PowerShell. |
 | `Cannot connect to the Docker daemon` / `error during connect` | Start Docker Desktop and wait for **Engine running**. |
 | `required variable PHOTOS_DIR is missing` | Create `.env` (step 4). |
-| `port is already allocated` | Something else uses 8080, often the `npm start` copy. Stop it, or change `PICBROWSE_PORT` in `.env`. |
+| `port is already allocated` | Something else uses 5000, often the `npm start` copy. Stop it, or change `PICBROWSE_PORT` in `.env`. |
 | Page loads but shows no folders | Check `PHOTOS_DIR` in `.env` uses forward slashes and the folder exists, then `docker compose up -d`. |
 | `Virtualization support not detected` | Turn on virtualization in the BIOS (step 1). |
 | WSL errors when Docker Desktop starts | Run `wsl --update` in an admin PowerShell and restart the PC. |

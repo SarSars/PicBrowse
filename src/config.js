@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+export const DEFAULT_PORT = 5000;
+export const DEFAULT_RECENT_DAYS = 7;
+
 function defaultCacheDir() {
   if (process.platform === 'win32') {
     const base = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
@@ -12,6 +15,20 @@ function defaultCacheDir() {
   }
   const base = process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache');
   return path.join(base, 'picbrowse');
+}
+
+/** First value that is set: environment variables arrive as strings, and Docker passes unset ones as "". */
+function pick(...values) {
+  return values.find((v) => v !== undefined && v !== null && v !== '');
+}
+
+/** Number of days for "Recently added": 0 or more (0 turns the feature off). */
+export function parseRecentDays(value) {
+  const n = Number(pick(value, DEFAULT_RECENT_DAYS));
+  if (!Number.isFinite(n) || n < 0) {
+    throw new Error(`recentDays must be a number of days, 0 or more (got "${value}").`);
+  }
+  return n;
 }
 
 function argValue(name) {
@@ -36,17 +53,23 @@ export function loadConfig() {
 
   const cfg = {
     mediaRoot: process.env.PICBROWSE_MEDIA_ROOT || fileConfig.mediaRoot,
-    port: Number(process.env.PORT || fileConfig.port || 8080),
+    port: Number(pick(process.env.PORT, fileConfig.port, DEFAULT_PORT)),
     host: fileConfig.host || '0.0.0.0',
     thumbCacheDir: fileConfig.thumbCacheDir || defaultCacheDir(),
     thumbSize: Number(fileConfig.thumbSize || 320),
     previewSize: Number(fileConfig.previewSize || 2560),
-    recentDays: Number(fileConfig.recentDays ?? 60),
     ffmpegPath: fileConfig.ffmpegPath || null,
     ffprobePath: fileConfig.ffprobePath || null,
     configPath,
     projectDir,
   };
+
+  try {
+    // PICBROWSE_RECENT_DAYS (e.g. from Docker's .env) overrides config.json.
+    cfg.recentDays = parseRecentDays(pick(process.env.PICBROWSE_RECENT_DAYS, fileConfig.recentDays));
+  } catch (err) {
+    fail(`${err.message}\nSet "recentDays" in config.json or PICBROWSE_RECENT_DAYS in the environment.`);
+  }
 
   if (!cfg.mediaRoot) {
     fail(`No mediaRoot configured.\nCopy config.example.json to config.json and set "mediaRoot" to your photo folder.\n(Looked for ${configPath})`);

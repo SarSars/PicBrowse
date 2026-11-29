@@ -1,11 +1,11 @@
 {
   "mediaRoot": "D:/Photos",
-  "port": 8080,
+  "port": 5000,
   "host": "0.0.0.0",
   "thumbCacheDir": null,
   "thumbSize": 320,
   "previewSize": 2560,
-  "recentDays": 60,
+  "recentDays": 7,
   "ffmpegPath": null,
   "ffprobePath": null
 }

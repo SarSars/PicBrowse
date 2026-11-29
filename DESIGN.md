@@ -36,15 +36,17 @@ browser on that network browse a folder tree of photos and videos.
 | Key | Default | Meaning |
 |---|---|---|
 | `mediaRoot` | — (required) | Folder to browse. Forward slashes work on Windows: `D:/Photos` |
-| `port` | `8080` | Port to listen on |
+| `port` | `5000` | Port to listen on |
 | `host` | `0.0.0.0` | Interface to bind (all interfaces, so phones on Wi-Fi can connect) |
 | `thumbCacheDir` | `%LOCALAPPDATA%\PicBrowse\cache` | Where thumbnails and previews are stored |
 | `thumbSize` | `320` | Longest edge of thumbnails, in pixels |
 | `previewSize` | `2560` | Longest edge of converted previews (HEIC/TIFF) |
-| `recentDays` | `60` | Folders created within this many days are pinned under **Recently added** on the home view. `0` turns it off |
+| `recentDays` | `7` | Folders created within this many days are pinned under **Recently added** on the home view. `0` turns it off |
 | `ffmpegPath` / `ffprobePath` | bundled | Override to use a different ffmpeg build |
 
-Environment variables `PICBROWSE_MEDIA_ROOT` and `PORT` override the file.
+Environment variables override the file: `PICBROWSE_MEDIA_ROOT` (`mediaRoot`),
+`PORT` (`port`) and `PICBROWSE_RECENT_DAYS` (`recentDays`). Docker sets them
+from its `.env` file.
 
 ## Server API
 
