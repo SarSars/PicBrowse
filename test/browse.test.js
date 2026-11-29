@@ -82,6 +82,19 @@ describe('browse', () => {
     assert.equal(typeof res.recent[0].added, 'number');
   });
 
+  it('gives the date from the folder name, or null when the name has none', async () => {
+    const r = await makeTree({ '2026-02-15 Party': { 'p.jpg': 'x', 'From Phone': { 'q.jpg': 'x' } } });
+    try {
+      const c = makeCfg(r, { recentDays: 0 });
+      const dateOf = async (rel) => (await browse(c, await resolveSafe(c, rel))).folderDate;
+      assert.deepEqual(await dateOf('2026-02-15 Party'), { year: 2026, month: 2, day: 15 });
+      assert.equal(await dateOf('2026-02-15 Party/From Phone'), null);
+    } finally {
+      await removeTree(r);
+    }
+    assert.equal((await at('Album 2')).folderDate, null);
+  });
+
   it('refuses to browse a file', async () => {
     await assert.rejects(at('img2.jpg'), (err) => err instanceof HttpError && err.status === 400);
   });
