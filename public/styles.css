@@ -42,10 +42,6 @@ a { color: inherit; }
 
 .tools { display: flex; align-items: center; gap: 12px; flex: none; }
 .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
-.sort select {
-  background: var(--tile); color: var(--text); border: 1px solid var(--line);
-  border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 13px;
-}
 
 /* ---------- Grid ---------- */
 main { padding: 16px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }

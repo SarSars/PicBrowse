@@ -105,8 +105,8 @@ seconds and warmed at startup.
   work.
 - Home view: **Recently added** folders are pinned first, newest first, each
   showing where it lives and when it was added. They open like any folder.
-- Grid: folders first (with a cover thumbnail), then media. Natural sort
-  ("IMG_2" before "IMG_10"); sort by name or date.
+- Grid: folders first (with a cover thumbnail), then media, both in natural
+  name order ("IMG_2" before "IMG_10").
 - Thumbnails use native lazy loading, so only visible tiles are fetched.
 - Viewer: full-window overlay that also requests real fullscreen. Arrow keys
   / swipe for previous and next, Esc or Back to close. Neighbouring images are

@@ -5,7 +5,6 @@ const grid = $('grid');
 const crumbs = $('crumbs');
 const statusEl = $('status');
 const countEl = $('count');
-const sortEl = $('sort');
 const viewer = $('viewer');
 const stage = $('stage');
 
@@ -53,11 +52,6 @@ function el(tag, attrs = {}, html = '') {
   return e;
 }
 
-const store = {
-  get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
-};
-
 const dateFmt = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -69,12 +63,6 @@ let currentRel = null;
 let loadCtl = null;
 const scrollMemory = new Map();
 history.scrollRestoration = 'manual';
-
-sortEl.value = store.get('picbrowse.sort', 'name');
-sortEl.addEventListener('change', () => {
-  store.set('picbrowse.sort', sortEl.value);
-  if (data) render();
-});
 
 // ---------- loading & rendering ----------
 
@@ -107,13 +95,6 @@ function showStatus(msg, isError = false) {
   statusEl.textContent = msg;
   statusEl.classList.toggle('error', isError);
   statusEl.hidden = !msg;
-}
-
-function sortedFiles(files) {
-  const f = [...files];
-  if (sortEl.value === 'newest') f.sort((a, b) => b.mtime - a.mtime);
-  else if (sortEl.value === 'oldest') f.sort((a, b) => a.mtime - b.mtime);
-  return f; // server already returns natural name order
 }
 
 function renderCrumbs(list) {
@@ -149,7 +130,7 @@ function folderTile(f, cls, title) {
 
 function render() {
   const { folders, files } = data;
-  items = sortedFiles(files);
+  items = files; // the server returns natural name order (IMG_2 before IMG_10)
   renderCrumbs(data.breadcrumbs);
   document.title = data.path ? `${data.name} · PicBrowse` : 'PicBrowse';
 
