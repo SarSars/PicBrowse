@@ -9,7 +9,10 @@ services:
     init: true                  # lets "docker compose stop" shut down promptly
     restart: unless-stopped     # start again after a reboot or a crash
     ports:
-      - "${PICBROWSE_PORT:-8080}:8080"
+      - "${PICBROWSE_PORT:-5000}:5000"
+    environment:
+      # Days a new folder stays under "Recently added" on the home page. 0 turns it off.
+      PICBROWSE_RECENT_DAYS: ${PICBROWSE_RECENT_DAYS:-7}
     volumes:
       # Your photo folder, mounted read-only: the container can't change it.
       - "${PHOTOS_DIR:?Set PHOTOS_DIR in the .env file}:/media:ro"
